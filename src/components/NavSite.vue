@@ -1,20 +1,14 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import logoUrl from '../assets/logo.png'
 import { userProfile } from '../useProfile'
 
-type Tab = 'shop' | 'library' | 'community' | 'friends' | 'profile'
+export type TabId = 'shop' | 'library' | 'community' | 'friends' | 'profile'
 
-defineProps<{
-  activeTab: Tab
-}>()
+defineProps<{ activeTab: TabId; balance?: string }>()
+const emit = defineEmits<{ 'update:activeTab': [tab: TabId] }>()
 
-const emit = defineEmits<{
-  (e: 'update:activeTab', value: Tab): void
-}>()
-
-const baseUrl = import.meta.env.BASE_URL
 const brokenAvatar = ref(false)
-const brokenLogo = ref(false)
 
 watch(
   () => userProfile.value.avatarUrl,
@@ -23,7 +17,7 @@ watch(
   }
 )
 
-const tabs: { id: Tab; label: string }[] = [
+const tabs: { id: TabId; label: string }[] = [
   { id: 'shop', label: 'Магазин' },
   { id: 'library', label: 'Бібліотека' },
   { id: 'community', label: 'Спільнота' },
@@ -34,22 +28,7 @@ const tabs: { id: Tab; label: string }[] = [
 
 <template>
   <header class="top-nav">
-    <button
-      type="button"
-      class="brand-btn"
-      aria-label="Void-K"
-      @click="emit('update:activeTab', 'shop')"
-    >
-      <img
-        v-if="!brokenLogo"
-        :src="`${baseUrl}assets/logo-k6UXNwfh.png`"
-        alt="Void-K"
-        class="brand-logo"
-        @error="brokenLogo = true"
-      />
-      <span class="brand-text">K</span>
-    </button>
-
+    <img :src="logoUrl" alt="Logo" class="logo-img" />
     <nav class="nav-links">
       <button
         v-for="tab in tabs"
@@ -62,12 +41,12 @@ const tabs: { id: Tab; label: string }[] = [
         {{ tab.label }}
       </button>
     </nav>
-
     <div class="user-panel">
+      <div class="wallet">{{ balance ?? '00,00 ₸' }}</div>
       <button
         type="button"
-        class="avatar-btn"
-        :title="userProfile.nickname"
+        class="avatar-box"
+        title="Перейти до профілю"
         @click="emit('update:activeTab', 'profile')"
       >
         <img
@@ -75,110 +54,26 @@ const tabs: { id: Tab; label: string }[] = [
           :src="userProfile.avatarUrl"
           :alt="userProfile.nickname"
           class="avatar-img"
+          loading="lazy"
           @error="brokenAvatar = true"
         />
-        <span v-else class="avatar-fallback">VK</span>
+        <span v-else class="avatar-fallback">{{
+          userProfile.nickname.charAt(0).toUpperCase()
+        }}</span>
       </button>
     </div>
   </header>
 </template>
 
 <style scoped>
-.top-nav {
-  width: 100%;
-  min-height: 64px;
-  padding: 10px 18px;
-  background: #140c26;
-  border-bottom: 1px solid #28194a;
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-}
-
-.brand-btn {
-  flex-shrink: 0;
-  background: transparent;
-  border: none;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-}
-
-.brand-logo {
-  height: 36px;
-  width: auto;
-  display: block;
-}
-
-.brand-text {
-  color: #d946ef;
-  font-size: 28px;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.nav-links {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 10px;
-  overflow-x: auto;
-}
-
-.nav-btn {
-  flex-shrink: 0;
-  white-space: nowrap;
-  background: #6828d8;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  padding: 10px 16px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.nav-btn.active {
-  background: #9b4dff;
-  outline: 1px solid #e0ccff;
-}
-
-.user-panel {
-  flex-shrink: 0;
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.avatar-btn {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 2px solid #9b4dff;
-  border-radius: 8px;
-  overflow: hidden;
-  background: #1f1338;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.avatar-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.avatar-fallback {
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-}
+.top-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: #151026; padding: 10px 20px; border-bottom: 1px solid #23193d; min-height: 64px; }
+.logo-img { width: 42px; height: 42px; object-fit: contain; border-radius: 8px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-btn { background: #4a2392; color: #bfa6ff; border: none; padding: 10px 16px; border-radius: 4px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.nav-btn.active { background: #7e3af2; color: #fff; }
+.user-panel { display: flex; align-items: center; gap: 10px; }
+.wallet { background: #4a2392; padding: 10px 14px; border-radius: 4px; font-weight: 600; font-size: 14px; color: #e0d0ff; white-space: nowrap; }
+.avatar-box { background: #d1d5db; color: #1f2937; border: none; padding: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 6px; overflow: hidden; cursor: pointer; }
+.avatar-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar-fallback { font-size: 15px; font-weight: 700; }
 </style>
