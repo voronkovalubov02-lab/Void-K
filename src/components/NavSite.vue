@@ -12,7 +12,9 @@ const emit = defineEmits<{
   (e: 'update:activeTab', value: Tab): void
 }>()
 
+const baseUrl = import.meta.env.BASE_URL
 const brokenAvatar = ref(false)
+const brokenLogo = ref(false)
 
 watch(
   () => userProfile.value.avatarUrl,
@@ -39,10 +41,11 @@ const tabs: { id: Tab; label: string }[] = [
       @click="emit('update:activeTab', 'shop')"
     >
       <img
-        :src="`${import.meta.env.BASE_URL}assets/logo-k6UXNwfh.png`"
+        v-if="!brokenLogo"
+        :src="`${baseUrl}assets/logo-k6UXNwfh.png`"
         alt="Void-K"
         class="brand-logo"
-        @error="($event.target as HTMLImageElement).style.display = 'none'"
+        @error="brokenLogo = true"
       />
       <span class="brand-text">K</span>
     </button>
@@ -61,8 +64,6 @@ const tabs: { id: Tab; label: string }[] = [
     </nav>
 
     <div class="user-panel">
-     
-
       <button
         type="button"
         class="avatar-btn"
@@ -154,16 +155,6 @@ const tabs: { id: Tab; label: string }[] = [
   flex-wrap: nowrap;
   align-items: center;
   gap: 10px;
-}
-
-.balance-box {
-  white-space: nowrap;
-  background: #6828d8;
-  color: #ffffff;
-  border-radius: 6px;
-  padding: 10px 14px;
-  font-size: 14px;
-  font-weight: 700;
 }
 
 .avatar-btn {
