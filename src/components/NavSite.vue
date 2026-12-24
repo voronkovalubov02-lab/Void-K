@@ -66,14 +66,20 @@ const tabs: { id: TabId; label: string }[] = [
 </template>
 
 <style scoped>
-.top-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: #151026; padding: 10px 20px; border-bottom: 1px solid #23193d; min-height: 64px; }
-.logo-img { width: 42px; height: 42px; object-fit: contain; border-radius: 8px; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.nav-btn { background: #4a2392; color: #bfa6ff; border: none; padding: 10px 16px; border-radius: 4px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.top-nav { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 10px; width: 100%; background: #151026; padding: 10px 20px; border-bottom: 1px solid #23193d; min-height: 64px; }
+.logo-img { width: 42px; height: 42px; flex-shrink: 0; object-fit: contain; border-radius: 8px; }
+.nav-links { display: flex; flex-wrap: nowrap; gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-btn { flex-shrink: 0; white-space: nowrap; background: #4a2392; color: #bfa6ff; border: none; padding: 10px 16px; border-radius: 4px; font-size: 14px; font-weight: 600; cursor: pointer; }
 .nav-btn.active { background: #7e3af2; color: #fff; }
-.user-panel { display: flex; align-items: center; gap: 10px; }
+.user-panel { display: flex; flex-shrink: 0; align-items: center; gap: 10px; }
 .wallet { background: #4a2392; padding: 10px 14px; border-radius: 4px; font-weight: 600; font-size: 14px; color: #e0d0ff; white-space: nowrap; }
-.avatar-box { background: #d1d5db; color: #1f2937; border: none; padding: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 6px; overflow: hidden; cursor: pointer; }
+.avatar-box { background: #d1d5db; color: #1f2937; border: none; padding: 0; width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 6px; overflow: hidden; cursor: pointer; }
 .avatar-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .avatar-fallback { font-size: 15px; font-weight: 700; }
+@media (max-width: 720px) {
+  .top-nav { flex-wrap: wrap; padding: 10px 12px; }
+  .nav-links { order: 3; width: 100%; flex-wrap: wrap; overflow-x: visible; }
+  .nav-btn { flex: 1 1 calc(33.333% - 8px); padding: 8px 10px; font-size: 13px; }
+}
 </style>

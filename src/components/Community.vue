@@ -60,11 +60,11 @@ const filteredPosts = computed(() => posts.filter((p) => p.tab === activeTab.val
 </template>
 
 <style scoped>
-.community-page { display: flex; flex: 1; min-height: calc(100dvh - 64px); background: #0b0714; color: #fff; overflow-x: hidden; }
+.community-page { display: flex; flex: 1; width: 100%; min-height: calc(100dvh - 64px); background: #0b0714; color: #fff; }
 .sidebar { width: 240px; flex-shrink: 0; background: #120c22; border-right: 1px solid #23193d; padding: 20px 14px; display: flex; flex-direction: column; gap: 14px; }
 .tab-btn { background: #6828d8; color: #fff; border: none; border-radius: 4px; padding: 22px 14px; font-size: 16px; font-weight: 600; cursor: pointer; line-height: 1.25; }
 .tab-btn.active { background: #9b4dff; outline: 1px solid #e0ccff; }
-.community-content { flex: 1; min-width: 0; padding: 20px 24px; }
+.community-content { flex: 1; min-width: 0; width: 100%; padding: 20px 24px; }
 .masonry-grid { column-count: 3; column-gap: 20px; }
 .post-card { break-inside: avoid; margin-bottom: 20px; background: #1c1330; border: 1px solid #2d1f4d; border-radius: 4px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
 .post-media { width: 100%; background: #120c22; color: #8f7ab8; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; }

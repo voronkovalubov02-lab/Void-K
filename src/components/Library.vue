@@ -64,7 +64,7 @@ function toggleInstall(id: number) {
 </template>
 
 <style scoped>
-.library-layout { display: flex; flex: 1; min-height: calc(100dvh - 64px); background: #0b0714; color: #fff; overflow-x: hidden; }
+.library-layout { display: flex; flex: 1; width: 100%; min-height: calc(100dvh - 64px); background: #0b0714; color: #fff; }
 .sidebar { width: 240px; flex-shrink: 0; background: #151026; border-right: 1px solid #23193d; display: flex; flex-direction: column; gap: 14px; padding: 16px; }
 .search-input { width: 100%; background: #23193d; border: 1px solid #4a2392; border-radius: 4px; padding: 8px 10px; color: #fff; font-size: 14px; outline: none; }
 .sidebar-games-list { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
@@ -73,11 +73,11 @@ function toggleInstall(id: number) {
 .game-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: #6b7280; flex-shrink: 0; }
 .dot.installed { background: #22c55e; }
-.games-content { flex: 1; min-width: 0; padding: 18px 22px; display: flex; flex-direction: column; gap: 16px; }
+.games-content { flex: 1; min-width: 0; width: 100%; padding: 18px 22px; display: flex; flex-direction: column; gap: 16px; }
 .hero-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: #160f2b; border: 1px solid #2b1d4d; border-radius: 6px; padding: 14px 18px; }
 .hero-title { margin: 0; font-size: 20px; }
 .hero-sub { margin: 4px 0 0; font-size: 13px; color: #cbb8ff; }
-.games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+.games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
 .game-card { background: #160f2b; border: 1px solid #2b1d4d; border-radius: 6px; overflow: hidden; cursor: pointer; }
 .game-card.selected { border-color: #9b4dff; }
 .card-image-wrapper { position: relative; aspect-ratio: 16 / 10; background: #100a1f; overflow: hidden; }
@@ -88,9 +88,4 @@ function toggleInstall(id: number) {
 .card-info { padding: 10px 12px; }
 .game-title { margin: 0; font-size: 14px; }
 .game-meta { margin: 4px 0 0; font-size: 12px; color: #cbb8ff; }
-@media (max-width: 720px) {
-  .library-layout { flex-direction: column; }
-  .sidebar { width: 100%; max-height: 220px; border-right: none; border-bottom: 1px solid #23193d; }
-  .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-}
-</style>
+@media (max-width: 720px) { .library-layout { flex-direction: column; } .sidebar { width: 100%; max-height: 220px; border-right: none; border-bottom: 1px solid #23193d; } .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }</style>

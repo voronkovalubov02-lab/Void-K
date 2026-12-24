@@ -329,12 +329,12 @@ function signBackIn() {
 </template>
 
 <style scoped>
-.profile-page { display: flex; flex: 1; min-height: calc(100dvh - 64px); background: #0b0714; color: #fff; overflow-x: hidden; }
+.profile-page { display: flex; flex: 1; width: 100%; min-height: calc(100dvh - 64px); background: #0b0714; color: #fff; }
 .sidebar { width: 230px; flex-shrink: 0; background: #120c22; border-right: 1px solid #23193d; padding: 18px 14px; display: flex; flex-direction: column; gap: 14px; }
 .tab-btn { background: #6828d8; color: #fff; border: none; border-radius: 4px; padding: 18px 12px; font-size: 15px; font-weight: 700; cursor: pointer; text-align: center; }
 .tab-btn.active { background: #9b4dff; outline: 1px solid #e0ccff; }
 .logout-btn { margin-top: auto; }
-.profile-content { flex: 1; min-width: 0; padding: 18px 22px; display: flex; flex-direction: column; gap: 18px; }
+.profile-content { flex: 1; min-width: 0; width: 100%; padding: 18px 22px; display: flex; flex-direction: column; gap: 18px; }
 .profile-banner { background: #7c43c9; border-radius: 4px; padding: 18px 22px; display: flex; align-items: center; gap: 22px; }
 .avatar-box { width: 112px; height: 112px; flex-shrink: 0; background: #d9d9d9; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .avatar-img, .thumb-img, .media-img, .rare-icon { width: 100%; height: 100%; object-fit: cover; display: block; }

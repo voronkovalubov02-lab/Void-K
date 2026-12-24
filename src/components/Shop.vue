@@ -89,7 +89,7 @@ const toggleGenre = (genre: string) => {
 </template>
 
 <style scoped>
-.shop-page { display: flex; flex: 1; min-height: calc(100dvh - 64px); background: #0b0714; color: #fff; overflow-x: hidden; }
+.shop-page { display: flex; flex: 1; width: 100%; min-height: calc(100dvh - 64px); background: #0b0714; color: #fff; }
 .sidebar { width: 250px; flex-shrink: 0; background: #120c22; border-right: 1px solid #23193d; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
 .search-input { width: 100%; background: #1c1236; color: #fff; border: 1px solid #4a2d82; border-radius: 6px; padding: 10px 12px; font-size: 14px; outline: none; }
 .search-input::placeholder { color: #8f7ab8; }
@@ -105,7 +105,7 @@ const toggleGenre = (genre: string) => {
 .footer-logo { width: 44px; height: 44px; object-fit: contain; border-radius: 6px; background: #0b0714; }
 .footer-brand { font-size: 13px; font-weight: 700; color: #b58cff; }
 .footer-sub { font-size: 11px; color: #9d7be0; }
-.shop-content { flex: 1; min-width: 0; padding: 18px 22px; }
+.shop-content { flex: 1; min-width: 0; width: 100%; padding: 18px 22px; }
 .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
 .game-card { background: #160f2b; border: 1px solid #2b1d4d; border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; }
 .card-cover { position: relative; aspect-ratio: 3 / 4; width: 100%; background: #100a1f; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 6px; }
@@ -117,11 +117,5 @@ const toggleGenre = (genre: string) => {
 .card-bottom { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: #cbb8ff; }
 .card-price { color: #fff; font-weight: 700; }
 .empty-state { margin-top: 36px; text-align: center; color: #b8a3eb; font-size: 15px; }
-@media (max-width: 720px) {
-  .shop-page { flex-direction: column; }
-  .sidebar { width: 100%; border-right: none; border-bottom: 1px solid #23193d; }
-  .filter-list { flex-direction: row; flex-wrap: wrap; }
-  .filter-btn { flex: 1 1 150px; }
-  .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-}
+@media (max-width: 720px) { .shop-page { flex-direction: column; } .sidebar { width: 100%; border-right: none; border-bottom: 1px solid #23193d; } .filter-list { flex-direction: row; flex-wrap: wrap; } .filter-btn { flex: 1 1 150px; } .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 </style>
