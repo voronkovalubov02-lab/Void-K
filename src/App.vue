@@ -27,17 +27,67 @@ const activeTab = ref<TabId>('library')
 
 <style>
 *, *::before, *::after { box-sizing: border-box; }
-html, body, #app { width: 100%; min-width: 100%; max-width: 100%; min-height: 100dvh; margin: 0; padding: 0; overflow-x: clip; background-color: #0b0714; color: #ffffff; }
-#app > * { width: 100%; max-width: 100%; }
+
+html, body, #app {
+  width: 100%;
+  min-width: 100%;
+  max-width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background-color: #0b0714;
+  color: #ffffff;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+}
+
+#app > .app-shell,
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100dvh;
+}
+
 img, video, canvas, svg { max-width: 100%; }
 #app header, #app nav, #app .top-nav, #app .nav-links { max-width: 100%; }
 #app .cards-grid, #app .games-grid { width: 100%; max-width: 100%; }
-@media (max-width: 1024px) { #app section, #app main, #app .page, #app [class*='-page'] { width: 100%; max-width: 100%; } }
-@media (max-width: 720px) {
-  #app .top-nav, #app header { height: auto; min-height: 64px; padding: 10px 12px; gap: 8px; }
-  #app .nav-btn, #app button { max-width: 100%; }
-  #app .shop-page, #app .library-layout, #app .layout, #app .content-layout { flex-direction: column; }
-  #app aside, #app .sidebar { width: 100%; max-width: 100%; }
+
+@media (max-width: 1024px) {
+  #app section, #app main, #app .page, #app [class*='-page'] {
+    width: 100%;
+    max-width: 100%;
+  }
 }
-.page-view { display: flex; flex: 1; width: 100%; min-width: 0; min-height: calc(100dvh - 64px); }
+
+@media (max-width: 720px) {
+  #app .top-nav, #app header {
+    height: auto;
+    min-height: 64px;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  #app .nav-btn, #app button { max-width: 100%; }
+  #app .shop-page, #app .library-layout, #app .layout, #app .content-layout {
+    flex-direction: column;
+  }
+  #app aside, #app .sidebar {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+.page-view {
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: calc(100dvh - 64px);
+}
 </style>
